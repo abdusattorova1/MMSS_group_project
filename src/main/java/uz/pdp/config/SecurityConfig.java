@@ -1,0 +1,4 @@
+package uz.pdp.config;
+
+public class SecurityConfig {
+}
