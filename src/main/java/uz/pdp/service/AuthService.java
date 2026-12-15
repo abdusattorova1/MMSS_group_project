@@ -1,8 +1,8 @@
 package uz.pdp.service;
 
-import uz.pdp.edutrack.dto.request.LoginRequest;
-import uz.pdp.edutrack.dto.request.RegisterRequest;
-import uz.pdp.edutrack.dto.response.AuthResponse;
+import uz.pdp.dto.request.LoginRequest;
+import uz.pdp.dto.request.RegisterRequest;
+import uz.pdp.dto.response.AuthResponse;
 
 public interface AuthService {
 

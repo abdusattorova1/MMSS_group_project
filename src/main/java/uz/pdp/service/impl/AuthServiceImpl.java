@@ -5,15 +5,15 @@ import org.springframework.security.authentication.UsernamePasswordAuthenticatio
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-import uz.pdp.edutrack.dto.request.LoginRequest;
-import uz.pdp.edutrack.dto.request.RegisterRequest;
-import uz.pdp.edutrack.dto.response.AuthResponse;
-import uz.pdp.edutrack.entity.RoleName;
-import uz.pdp.edutrack.entity.User;
-import uz.pdp.edutrack.repository.RoleRepository;
-import uz.pdp.edutrack.repository.UserRepository;
-import uz.pdp.edutrack.security.jwt.JwtService;
-import uz.pdp.edutrack.service.AuthService;
+import uz.pdp.dto.request.LoginRequest;
+import uz.pdp.dto.request.RegisterRequest;
+import uz.pdp.dto.response.AuthResponse;
+import uz.pdp.enums.RoleName;
+import uz.pdp.entity.User;
+import uz.pdp.repository.RoleRepository;
+import uz.pdp.repository.UserRepository;
+import uz.pdp.security.jwt.JwtService;
+import uz.pdp.service.AuthService;
 
 import java.util.Set;
 

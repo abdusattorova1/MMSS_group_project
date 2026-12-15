@@ -2,7 +2,7 @@ package uz.pdp.mapper;
 
 
 import org.springframework.stereotype.Component;
-import uz.pdp.edutrack.entity.User;
+import uz.pdp.entity.User;
 
 @Component
 public class UserMapper {

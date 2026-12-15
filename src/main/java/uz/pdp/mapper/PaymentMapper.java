@@ -1,7 +1,7 @@
 package uz.pdp.mapper;
 
 import org.springframework.stereotype.Component;
-import uz.pdp.edutrack.entity.Payment;
+import uz.pdp.entity.Payment;
 
 @Component
 public class PaymentMapper {

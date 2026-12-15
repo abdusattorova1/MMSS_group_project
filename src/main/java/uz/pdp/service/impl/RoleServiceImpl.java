@@ -1,9 +1,9 @@
 package uz.pdp.service.impl;
 
 import org.springframework.stereotype.Service;
-import uz.pdp.edutrack.entity.Role;
-import uz.pdp.edutrack.repository.RoleRepository;
-import uz.pdp.edutrack.service.RoleService;
+import uz.pdp.entity.Role;
+import uz.pdp.repository.RoleRepository;
+import uz.pdp.service.RoleService;
 
 @Service
 public class RoleServiceImpl

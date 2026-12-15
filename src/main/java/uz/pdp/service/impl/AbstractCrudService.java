@@ -1,8 +1,7 @@
 package uz.pdp.service.impl;
-
 import org.springframework.data.jpa.repository.JpaRepository;
-import uz.pdp.edutrack.exception.ResourceNotFoundException;
-import uz.pdp.edutrack.service.CrudService;
+import uz.pdp.exception.ResourceNotFoundException;
+import uz.pdp.service.CrudService;
 
 import java.util.List;
 

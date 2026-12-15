@@ -1,9 +1,9 @@
 package uz.pdp.service.impl;
 
 import org.springframework.stereotype.Service;
-import uz.pdp.edutrack.entity.Enrollment;
-import uz.pdp.edutrack.repository.EnrollmentRepository;
-import uz.pdp.edutrack.service.EnrollmentService;
+import uz.pdp.entity.Enrollment;
+import uz.pdp.repository.EnrollmentRepository;
+import uz.pdp.service.EnrollmentService;
 
 @Service
 public class EnrollmentServiceImpl

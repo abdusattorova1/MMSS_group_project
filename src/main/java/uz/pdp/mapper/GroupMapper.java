@@ -1,7 +1,7 @@
 package uz.pdp.mapper;
 
 import org.springframework.stereotype.Component;
-import uz.pdp.edutrack.entity.Group;
+import uz.pdp.entity.Group;
 
 @Component
 public class GroupMapper {

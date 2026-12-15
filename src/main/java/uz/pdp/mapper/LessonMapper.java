@@ -1,7 +1,7 @@
 package uz.pdp.mapper;
 
 import org.springframework.stereotype.Component;
-import uz.pdp.edutrack.entity.Lesson;
+import uz.pdp.entity.Lesson;
 
 @Component
 public class LessonMapper {

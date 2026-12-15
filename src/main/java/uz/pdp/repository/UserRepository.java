@@ -1,7 +1,7 @@
 package uz.pdp.repository;
 
 import org.springframework.data.jpa.repository.JpaRepository;
-import uz.pdp.edutrack.entity.User;
+import uz.pdp.entity.User;
 
 import java.util.Optional;
 

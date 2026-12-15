@@ -1,10 +1,9 @@
 package uz.pdp.service.impl;
-package uz.pdp.edutrack.service.impl;
 
 import org.springframework.stereotype.Service;
-import uz.pdp.edutrack.entity.Material;
-import uz.pdp.edutrack.repository.MaterialRepository;
-import uz.pdp.edutrack.service.MaterialService;
+import uz.pdp.entity.Material;
+import uz.pdp.repository.MaterialRepository;
+import uz.pdp.service.MaterialService;
 
 @Service
 public class MaterialServiceImpl

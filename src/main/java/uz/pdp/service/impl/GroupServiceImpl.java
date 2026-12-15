@@ -1,9 +1,9 @@
 package uz.pdp.service.impl;
 
 import org.springframework.stereotype.Service;
-import uz.pdp.edutrack.entity.Group;
-import uz.pdp.edutrack.repository.GroupRepository;
-import uz.pdp.edutrack.service.GroupService;
+import uz.pdp.entity.Group;
+import uz.pdp.repository.GroupRepository;
+import uz.pdp.service.GroupService;
 
 @Service
 public class GroupServiceImpl

@@ -1,8 +1,8 @@
 package uz.pdp.repository;
 
 import org.springframework.data.jpa.repository.JpaRepository;
-import uz.pdp.edutrack.entity.Role;
-import uz.pdp.edutrack.entity.RoleName;
+import uz.pdp.entity.Role;
+import uz.pdp.enums.RoleName;
 
 import java.util.Optional;
 

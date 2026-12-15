@@ -1,6 +1,6 @@
 package uz.pdp.service;
 
-import uz.pdp.edutrack.entity.Payment;
+import uz.pdp.entity.Payment;
 
 public interface PaymentService extends CrudService<Payment> {
 }

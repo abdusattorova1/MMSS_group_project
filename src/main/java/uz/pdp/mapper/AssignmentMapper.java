@@ -1,7 +1,7 @@
 package uz.pdp.mapper;
 
 import org.springframework.stereotype.Component;
-import uz.pdp.edutrack.entity.Assignment;
+import uz.pdp.entity.Assignment;
 
 @Component
 public class AssignmentMapper {

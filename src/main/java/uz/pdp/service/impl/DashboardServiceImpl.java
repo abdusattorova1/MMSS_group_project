@@ -1,11 +1,11 @@
 package uz.pdp.service.impl;
 
 import org.springframework.stereotype.Service;
-import uz.pdp.edutrack.repository.CourseRepository;
-import uz.pdp.edutrack.repository.GroupRepository;
-import uz.pdp.edutrack.repository.PaymentRepository;
-import uz.pdp.edutrack.repository.UserRepository;
-import uz.pdp.edutrack.service.DashboardService;
+import uz.pdp.repository.CourseRepository;
+import uz.pdp.repository.GroupRepository;
+import uz.pdp.repository.PaymentRepository;
+import uz.pdp.repository.UserRepository;
+import uz.pdp.service.DashboardService;
 
 import java.util.LinkedHashMap;
 import java.util.Map;

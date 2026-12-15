@@ -1,7 +1,7 @@
 package uz.pdp.mapper;
 
 import org.springframework.stereotype.Component;
-import uz.pdp.edutrack.entity.Material;
+import uz.pdp.entity.Material;
 
 @Component
 public class MaterialMapper {

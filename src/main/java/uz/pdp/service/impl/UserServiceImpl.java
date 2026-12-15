@@ -1,9 +1,9 @@
 package uz.pdp.service.impl;
 
 import org.springframework.stereotype.Service;
-import uz.pdp.edutrack.entity.User;
-import uz.pdp.edutrack.repository.UserRepository;
-import uz.pdp.edutrack.service.UserService;
+import uz.pdp.entity.User;
+import uz.pdp.repository.UserRepository;
+import uz.pdp.service.UserService;
 
 @Service
 public class UserServiceImpl

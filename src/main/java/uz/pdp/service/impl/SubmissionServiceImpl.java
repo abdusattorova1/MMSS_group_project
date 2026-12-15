@@ -1,9 +1,9 @@
 package uz.pdp.service.impl;
 
 import org.springframework.stereotype.Service;
-import uz.pdp.edutrack.entity.Submission;
-import uz.pdp.edutrack.repository.SubmissionRepository;
-import uz.pdp.edutrack.service.SubmissionService;
+import uz.pdp.entity.Submission;
+import uz.pdp.repository.SubmissionRepository;
+import uz.pdp.service.SubmissionService;
 
 @Service
 public class SubmissionServiceImpl

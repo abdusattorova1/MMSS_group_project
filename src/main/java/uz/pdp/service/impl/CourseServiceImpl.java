@@ -1,9 +1,9 @@
 package uz.pdp.service.impl;
 
 import org.springframework.stereotype.Service;
-import uz.pdp.edutrack.entity.Course;
-import uz.pdp.edutrack.repository.CourseRepository;
-import uz.pdp.edutrack.service.CourseService;
+import uz.pdp.entity.Course;
+import uz.pdp.repository.CourseRepository;
+import uz.pdp.service.CourseService;
 
 @Service
 public class CourseServiceImpl

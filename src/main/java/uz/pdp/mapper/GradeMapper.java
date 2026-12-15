@@ -1,7 +1,7 @@
 package uz.pdp.mapper;
 
 import org.springframework.stereotype.Component;
-import uz.pdp.edutrack.entity.Grade;
+import uz.pdp.entity.Grade;
 
 @Component
 public class GradeMapper {
