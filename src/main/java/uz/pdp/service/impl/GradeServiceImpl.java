@@ -1,9 +1,9 @@
 package uz.pdp.service.impl;
 
 import org.springframework.stereotype.Service;
-import uz.pdp.edutrack.entity.Grade;
-import uz.pdp.edutrack.repository.GradeRepository;
-import uz.pdp.edutrack.service.GradeService;
+import uz.pdp.entity.Grade;
+import uz.pdp.repository.GradeRepository;
+import uz.pdp.service.GradeService;
 
 @Service
 public class GradeServiceImpl

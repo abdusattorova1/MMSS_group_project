@@ -1,6 +1,5 @@
 package uz.pdp.controller;
 
-package uz.pdp.edutrack.controller;
 
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;

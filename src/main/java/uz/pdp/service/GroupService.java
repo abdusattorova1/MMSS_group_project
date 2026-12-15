@@ -1,6 +1,6 @@
 package uz.pdp.service;
 
-import uz.pdp.edutrack.entity.Group;
+import uz.pdp.entity.Group;
 
 public interface GroupService extends CrudService<Group> {
 }

@@ -1,6 +1,6 @@
 package uz.pdp.service;
 
-import uz.pdp.edutrack.entity.Submission;
+import uz.pdp.entity.Submission;
 
 public interface SubmissionService extends CrudService<Submission> {
 }

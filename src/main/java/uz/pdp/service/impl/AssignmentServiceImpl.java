@@ -1,9 +1,9 @@
 package uz.pdp.service.impl;
 
 import org.springframework.stereotype.Service;
-import uz.pdp.edutrack.entity.Assignment;
-import uz.pdp.edutrack.repository.AssignmentRepository;
-import uz.pdp.edutrack.service.AssignmentService;
+import uz.pdp.entity.Assignment;
+import uz.pdp.repository.AssignmentRepository;
+import uz.pdp.service.AssignmentService;
 
 @Service
 public class AssignmentServiceImpl

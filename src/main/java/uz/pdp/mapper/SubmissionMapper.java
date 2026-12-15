@@ -1,7 +1,7 @@
 package uz.pdp.mapper;
 
 import org.springframework.stereotype.Component;
-import uz.pdp.edutrack.entity.Submission;
+import uz.pdp.entity.Submission;
 
 @Component
 public class SubmissionMapper {

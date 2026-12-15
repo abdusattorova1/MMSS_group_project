@@ -1,6 +1,6 @@
 package uz.pdp.service;
 
-import uz.pdp.edutrack.entity.Lesson;
+import uz.pdp.entity.Lesson;
 
 public interface LessonService extends CrudService<Lesson> {
 }

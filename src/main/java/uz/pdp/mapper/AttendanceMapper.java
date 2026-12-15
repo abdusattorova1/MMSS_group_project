@@ -1,7 +1,7 @@
 package uz.pdp.mapper;
 
 import org.springframework.stereotype.Component;
-import uz.pdp.edutrack.entity.Attendance;
+import uz.pdp.entity.Attendance;
 
 @Component
 public class AttendanceMapper {
