@@ -15,15 +15,13 @@ public class AttendanceController {
     private final AttendanceService attendanceService;
 
     @PostMapping
-    public ResponseEntity<?> markAttendance(
-            @RequestBody AttendanceRequest request) {
+    public ResponseEntity<?> markAttendance(@RequestBody AttendanceRequest request) {
         return ResponseEntity.ok(
                 attendanceService.markAttendance(request));
     }
 
     @GetMapping("/lesson/{lessonId}")
-    public ResponseEntity<?> getLessonAttendance(
-            @PathVariable Long lessonId) {
+    public ResponseEntity<?> getLessonAttendance(@PathVariable Long lessonId) {
         return ResponseEntity.ok(
                 attendanceService.getByLesson(lessonId));
     }

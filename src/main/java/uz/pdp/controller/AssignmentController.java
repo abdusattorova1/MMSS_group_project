@@ -17,37 +17,27 @@ public class AssignmentController {
     private final AssignmentService assignmentService;
 
     @PostMapping
-    public ResponseEntity<?> createAssignment(
-            @RequestBody AssignmentRequest request) {
-        return ResponseEntity.status(HttpStatus.CREATED)
-                .body(assignmentService.createAssignment(request));
+    public ResponseEntity<?> createAssignment(@RequestBody AssignmentRequest request) {
+        return ResponseEntity.status(HttpStatus.CREATED).body(assignmentService.createAssignment(request));
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<?> getAssignment(
-            @PathVariable Long id) {
-        return ResponseEntity.ok(
-                assignmentService.getAssignmentById(id));
+    public ResponseEntity<?> getAssignment(@PathVariable Long id) {
+        return ResponseEntity.ok(assignmentService.getAssignmentById(id));
     }
 
     @GetMapping("/group/{groupId}")
-    public ResponseEntity<?> getGroupAssignments(
-            @PathVariable Long groupId) {
-        return ResponseEntity.ok(
-                assignmentService.getByGroup(groupId));
+    public ResponseEntity<?> getGroupAssignments(@PathVariable Long groupId) {
+        return ResponseEntity.ok(assignmentService.getByGroup(groupId));
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<?> updateAssignment(
-            @PathVariable Long id,
-            @RequestBody AssignmentRequest request) {
-        return ResponseEntity.ok(
-                assignmentService.updateAssignment(id, request));
+    public ResponseEntity<?> updateAssignment(@PathVariable Long id, @RequestBody AssignmentRequest request) {
+        return ResponseEntity.ok(assignmentService.updateAssignment(id, request));
     }
 
     @DeleteMapping("/{id}")
-    public ResponseEntity<Void> deleteAssignment(
-            @PathVariable Long id) {
+    public ResponseEntity<Void> deleteAssignment(@PathVariable Long id) {
         assignmentService.deleteAssignment(id);
         return ResponseEntity.noContent().build();
     }

@@ -3,6 +3,7 @@ package uz.pdp.entity;
 
 import jakarta.persistence.*;
 import lombok.*;
+import uz.pdp.enums.RoleName;
 
 @Entity
 @Table(name = "roles")

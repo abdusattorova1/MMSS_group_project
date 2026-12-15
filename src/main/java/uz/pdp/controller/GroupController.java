@@ -8,7 +8,6 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-import uz.pdp.dto.request.GroupRequest;
 import uz.pdp.dto.response.GroupResponse;
 import uz.pdp.service.GroupService;
 
