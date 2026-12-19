@@ -3,7 +3,7 @@ package uz.pdp.entity;
 import jakarta.persistence.*;
 import lombok.*;
 
-import java.time.LocalDateTime;
+import java.math.BigDecimal;
 
 @Entity
 @Table(name = "courses")
@@ -12,7 +12,7 @@ import java.time.LocalDateTime;
 @NoArgsConstructor
 @AllArgsConstructor
 @Builder
-public class Course {
+public class Course extends BaseEntity {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -21,26 +21,16 @@ public class Course {
     @Column(nullable = false)
     private String name;
 
+    @Column(length = 2000)
     private String description;
 
-    private Double price;
+    /** Oylik to'lov. Kursning umumiy narxi = price * durationInMonths. */
+    @Column(nullable = false, precision = 15, scale = 2)
+    private BigDecimal price;
 
+    @Column(nullable = false)
     private Integer durationInMonths;
 
+    @Builder.Default
     private boolean active = true;
-
-    private LocalDateTime createdAt;
-
-    private LocalDateTime updatedAt;
-
-    @PrePersist
-    public void onCreate() {
-        createdAt = LocalDateTime.now();
-        updatedAt = LocalDateTime.now();
-    }
-
-    @PreUpdate
-    public void onUpdate() {
-        updatedAt = LocalDateTime.now();
-    }
 }

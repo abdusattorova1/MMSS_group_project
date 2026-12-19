@@ -1,11 +1,13 @@
 package uz.pdp.dto.response;
 
-
-import lombok.*;
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
+import uz.pdp.enums.SubmissionStatus;
 
 import java.time.LocalDateTime;
-
-import uz.pdp.enums.SubmissionStatus;
 
 @Getter
 @Setter
@@ -26,6 +28,9 @@ public class SubmissionResponse {
 
     private String answer;
 
+    private String fileName;
+
+    /** Fayl bo'lsa yuklab olish endpointi, aks holda null. */
     private String fileUrl;
 
     private LocalDateTime submittedAt;

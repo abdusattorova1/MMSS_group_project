@@ -1,18 +1,17 @@
-
 package uz.pdp.security.user;
 
-import uz.pdp.entity.User;
-import uz.pdp.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
-
-import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.stereotype.Service;
+import uz.pdp.repository.UserRepository;
 
-import java.util.stream.Collectors;
-
+/**
+ * Foydalanuvchini username bo'yicha yuklaydi. Principal sifatida {@link uz.pdp.entity.User}
+ * entity'sining o'zi qaytariladi (u UserDetails'ni amalga oshiradi), shuning uchun controller va
+ * service'larda joriy foydalanuvchi ID'sini to'g'ridan-to'g'ri olish mumkin.
+ */
 @Service
 @RequiredArgsConstructor
 public class CustomUserDetailsService implements UserDetailsService {
@@ -23,25 +22,9 @@ public class CustomUserDetailsService implements UserDetailsService {
     public UserDetails loadUserByUsername(String username)
             throws UsernameNotFoundException {
 
-        User user = userRepository.findByUsername(username)
+        return userRepository.findByUsername(username)
                 .orElseThrow(() ->
-                        new UsernameNotFoundException(
-                                "User not found: " + username
-                        )
+                        new UsernameNotFoundException("User not found: " + username)
                 );
-
-        return org.springframework.security.core.userdetails.User
-                .withUsername(user.getUsername())
-                .password(user.getPassword())
-                .authorities(
-                        user.getRoles()
-                                .stream()
-                                .map(role -> new SimpleGrantedAuthority(
-                                        "ROLE_" + role.getName().name()
-                                ))
-                                .collect(Collectors.toList())
-                )
-                .disabled(!user.isEnabled())
-                .build();
     }
 }

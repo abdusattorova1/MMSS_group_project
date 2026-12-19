@@ -1,22 +1,26 @@
 package uz.pdp.dto.response;
 
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
 
-import lombok.*;
+@Getter
+@Setter
+@NoArgsConstructor
+@AllArgsConstructor
+@Builder
+public class AuthResponse {
 
-    @Getter
-    @Setter
-    @NoArgsConstructor
-    @AllArgsConstructor
-    @Builder
-    public class AuthResponse {
+    private String accessToken;
 
-        private String accessToken;
+    private String refreshToken;
 
-        private String refreshToken;
+    private String tokenType;
 
-        private String tokenType;
+    /** Access token amal qilish muddati (millisekund). */
+    private Long expiresIn;
 
-        private Long expiresIn;
-
-        private UserResponse user;
-    }
+    private UserResponse user;
+}

@@ -1,7 +1,10 @@
 package uz.pdp.dto.response;
 
-
-import lombok.*;
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
 
 import java.time.LocalDateTime;
 
@@ -20,7 +23,12 @@ public class MaterialResponse {
 
     private String fileName;
 
+    /** Yuklab olish endpointi: GET {fileUrl} (Authorization bilan). */
     private String fileUrl;
+
+    private String contentType;
+
+    private Long fileSize;
 
     private Long groupId;
 

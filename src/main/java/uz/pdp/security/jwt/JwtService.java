@@ -1,10 +1,10 @@
-
 package uz.pdp.security.jwt;
 
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.io.Decoders;
 import io.jsonwebtoken.security.Keys;
+import jakarta.annotation.PostConstruct;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.stereotype.Service;
@@ -22,13 +22,35 @@ public class JwtService {
     @Value("${app.jwt.expiration}")
     private long jwtExpiration;
 
+    private SecretKey signInKey;
+
+    /** Noto'g'ri sozlamani ilova ishga tushganda aniq xabar bilan aniqlaymiz. */
+    @PostConstruct
+    void init() {
+        byte[] keyBytes;
+        try {
+            keyBytes = Decoders.BASE64.decode(secretKey);
+        } catch (RuntimeException e) {
+            throw new IllegalStateException("app.jwt.secret must be a Base64-encoded string", e);
+        }
+        if (keyBytes.length < 32) {
+            throw new IllegalStateException(
+                    "app.jwt.secret must decode to at least 32 bytes (256 bits)");
+        }
+        this.signInKey = Keys.hmacShaKeyFor(keyBytes);
+    }
+
     public String generateToken(UserDetails userDetails) {
         return Jwts.builder()
                 .subject(userDetails.getUsername())
                 .issuedAt(new Date())
                 .expiration(new Date(System.currentTimeMillis() + jwtExpiration))
-                .signWith(getSignInKey())
+                .signWith(signInKey)
                 .compact();
+    }
+
+    public long getExpirationMillis() {
+        return jwtExpiration;
     }
 
     public String extractUsername(String token) {
@@ -44,7 +66,7 @@ public class JwtService {
             Function<Claims, T> claimsResolver
     ) {
         Claims claims = Jwts.parser()
-                .verifyWith(getSignInKey())
+                .verifyWith(signInKey)
                 .build()
                 .parseSignedClaims(token)
                 .getPayload();
@@ -61,10 +83,5 @@ public class JwtService {
         return username.equals(userDetails.getUsername())
                 && !extractExpiration(token).before(new Date())
                 && userDetails.isEnabled();
-    }
-
-    private SecretKey getSignInKey() {
-        byte[] keyBytes = Decoders.BASE64.decode(secretKey);
-        return Keys.hmacShaKeyFor(keyBytes);
     }
 }

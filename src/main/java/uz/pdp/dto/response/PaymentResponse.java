@@ -1,11 +1,14 @@
 package uz.pdp.dto.response;
 
-
-import lombok.*;
-
-import java.time.LocalDateTime;
-
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
 import uz.pdp.enums.PaymentStatus;
+
+import java.math.BigDecimal;
+import java.time.LocalDateTime;
 
 @Getter
 @Setter
@@ -24,7 +27,7 @@ public class PaymentResponse {
 
     private String groupName;
 
-    private Double amount;
+    private BigDecimal amount;
 
     private LocalDateTime paymentDate;
 

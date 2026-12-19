@@ -1,6 +1,12 @@
 package uz.pdp.service;
 
-import uz.pdp.entity.Role;
+import uz.pdp.dto.response.RoleResponse;
 
-public interface RoleService extends CrudService<Role> {
+import java.util.List;
+
+public interface RoleService {
+
+    List<RoleResponse> getAllRoles();
+
+    RoleResponse getRoleById(Long id);
 }

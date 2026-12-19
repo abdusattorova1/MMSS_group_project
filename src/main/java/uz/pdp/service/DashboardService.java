@@ -1,9 +1,12 @@
 package uz.pdp.service;
 
-
-import java.util.Map;
+import uz.pdp.dto.response.DashboardResponse;
 
 public interface DashboardService {
 
-    Map<String, Object> getAdminSummary();
+    DashboardResponse getAdminDashboard();
+
+    DashboardResponse getTeacherDashboard(Long teacherId);
+
+    DashboardResponse getStudentDashboard(Long studentId);
 }

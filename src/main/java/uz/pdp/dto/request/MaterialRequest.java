@@ -1,9 +1,17 @@
 package uz.pdp.dto.request;
 
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Size;
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
 
-import jakarta.validation.constraints.*;
-import lombok.*;
-
+/**
+ * multipart/form-data maydonlari. Faylning o'zi alohida "file" qismi sifatida yuboriladi;
+ * fayl nomi va manzilini server o'zi belgilaydi.
+ */
 @Getter
 @Setter
 @NoArgsConstructor
@@ -11,19 +19,12 @@ import lombok.*;
 public class MaterialRequest {
 
     @NotBlank
+    @Size(max = 200)
     private String title;
 
+    @Size(max = 2000)
     private String description;
-
-    @NotBlank
-    private String fileName;
-
-    @NotBlank
-    private String fileUrl;
 
     @NotNull
     private Long groupId;
-
-    @NotNull
-    private Long teacherId;
 }

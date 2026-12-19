@@ -1,15 +1,13 @@
-
 package uz.pdp.security;
 
-import uz.pdp.entity.RefreshToken;
-import uz.pdp.entity.User;
-import uz.pdp.repository.RefreshTokenRepository;
-
 import lombok.RequiredArgsConstructor;
-
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import uz.pdp.entity.RefreshToken;
+import uz.pdp.entity.User;
+import uz.pdp.exception.InvalidTokenException;
+import uz.pdp.repository.RefreshTokenRepository;
 
 import java.time.Instant;
 import java.util.UUID;
@@ -23,10 +21,11 @@ public class RefreshTokenService {
     @Value("${app.jwt.refresh-expiration}")
     private long refreshTokenDuration;
 
+    /** Yangi refresh token yaratadi (bir nechta qurilmadan kirishga ruxsat) va muddati o'tganlarini tozalaydi. */
     @Transactional
     public RefreshToken createRefreshToken(User user) {
 
-        refreshTokenRepository.deleteByUserId(user.getId());
+        refreshTokenRepository.deleteByExpiryDateBefore(Instant.now());
 
         RefreshToken refreshToken = RefreshToken.builder()
                 .user(user)
@@ -39,12 +38,13 @@ public class RefreshTokenService {
         return refreshTokenRepository.save(refreshToken);
     }
 
+    @Transactional
     public RefreshToken verifyExpiration(RefreshToken token) {
 
         if (token.getExpiryDate().isBefore(Instant.now())) {
             refreshTokenRepository.delete(token);
 
-            throw new RuntimeException(
+            throw new InvalidTokenException(
                     "Refresh token expired. Please login again."
             );
         }
@@ -52,11 +52,12 @@ public class RefreshTokenService {
         return token;
     }
 
+    @Transactional(readOnly = true)
     public RefreshToken findByToken(String token) {
 
         return refreshTokenRepository.findByToken(token)
                 .orElseThrow(() ->
-                        new RuntimeException("Refresh token not found")
+                        new InvalidTokenException("Refresh token not found")
                 );
     }
 
@@ -68,8 +69,7 @@ public class RefreshTokenService {
     @Transactional
     public void deleteToken(String token) {
 
-        RefreshToken refreshToken = findByToken(token);
-
-        refreshTokenRepository.delete(refreshToken);
+        refreshTokenRepository.findByToken(token)
+                .ifPresent(refreshTokenRepository::delete);
     }
 }
